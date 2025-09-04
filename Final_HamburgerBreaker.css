@@ -1,0 +1,694 @@
+* {
+	margin: 0;
+	padding: 0;
+	text-decoration: none;
+}
+/* 배경화면 설정 */
+body {
+	background-image: url("img/background/background.png");
+	background-size: 100%;
+	background-position-y: center;
+	background-repeat: no-repeat;
+}
+/* 모든 버튼 hover 시 포인터 효과 */
+.button_active:hover {
+  cursor: pointer;
+}
+/* 모든 버튼 클릭 시 눌림 효과 */
+.button_active:active {
+  filter: brightness(0.5);
+}
+
+/***** 인트로 화면 *****/
+
+/* 인트로 전체 화면 */
+#intro_screen {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: #222;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+/* 인트로 로고 블럭 배경화면 */
+#intro_logo_block {
+	background-image: url("img/background/intro_back.png");
+  background-size: cover;
+  background-position: center;
+  width: 100%;
+  height: 100vh;               /* 화면 전체 높이 */
+  
+  display: flex;              /* 플렉스 박스 정렬 시작 */
+  flex-direction: column;
+  justify-content: center;   /* 수직 정렬 */
+  align-items: center;       /* 수평 정렬 */
+  text-align: center;
+}
+#intro_logo_block img:first-child {
+  /* @@ 로고사이즈변경*/
+  width: 70vw;
+  /* @@ 로고사이즈변경*/
+  max-width: 700px;
+  height: auto;
+}
+#intro_start_button {
+	margin-top: 40px;
+	width: 250px;
+  cursor: pointer;
+}
+/* 인트로 시나리오 전체 영역 */
+#intro_dialogue_block {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+/* 인트로 배경 이미지 */
+#intro_image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* 인트로 텍스트 오버레이 */
+#intro_overlay {
+  position: absolute;
+  bottom: 10%;
+  width: 100%;
+  text-align: center;
+  color: white;
+  font-size: 1.5em;
+  text-shadow: 2px 2px 4px #000;
+  z-index: 10;
+}
+/* 인트로 대사 */
+#intro_text {
+  font-size: 1em;
+  padding: 20px;
+  text-align: center;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+/* 인트로 다음 버튼 */
+#intro_next_button {
+  margin-top: 20px;
+  cursor: pointer;
+  background:none;
+  border: none;
+}
+/* 인트로 로고 */
+/*#intro_logo {
+  width: 300px;
+  margin-bottom: 20px;
+}*/
+/* 인트로 다음 버튼 (구형) */
+/*#next_button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 1em;
+  cursor: pointer;
+}*/
+
+
+
+/* 공통 숨김 클래스 */
+.hidden {
+  display: none;
+}
+
+
+
+/***** 게임 화면 *****/
+
+/* 게임 전체 컨테이너 */
+div.container {
+	background-color: white;
+	width: 1000px;
+	height: 700px;
+	margin: 10px auto;
+	position: relative;
+	overflow: hidden;
+}
+/* 메인 화면 */
+div.main_page {
+	width: 1000px;
+	height: 700px;
+	overflow: hidden;
+	background-image: url("img/background/main.png");
+}
+/* 게임 타이틀 영역 */
+div.game_title {
+	float: right;
+	margin-top: 20px;
+	margin-right: 60px;
+}
+/* 게임 로고 이미지 */
+img#game_logo_image {
+	width: 350px;
+	float: right;
+	margin-right: 50px;
+}
+/* 메인 버튼 선택 영역 */
+div#selector {
+	margin-top: 20px;
+	margin-left: 25px;
+	height: 525px;
+	width: 387px;
+	overflow: hidden;
+}
+
+
+/* 레벨 선택 화면 */
+div#level_select {
+	width: 1000px;
+	height: 700px;
+	overflow: hidden;
+	background-image: url("img/background/main.png");
+	display: none;
+}
+/* 난이도 선택 버튼 영역 */
+div#level_selector {
+	/* @@ 위치수정 */
+  margin-top: 80px;  
+  margin-left: 90px;
+  /* @@ 위치수정 */ 
+	height: 555px;
+	width: 265px;
+	overflow: hidden;
+}
+/* 개별 난이도 버튼 */
+/* @@ 중앙배치 */
+div.level:nth-child(1) {
+  display: block;
+  margin-left: 40px;
+  margin-bottom: 75px;
+}
+div.level:nth-child(2) {
+  display: block;
+  margin-bottom: 75px;
+}
+div.level:nth-child(3) {
+  display: block;
+  margin-left: 40px;
+  margin-bottom: 75px;
+}
+div.level:nth-child(4) {
+  display: block;
+  margin-left: 40px;
+  margin-bottom: 75px;
+}
+/* @@ 중앙배치 */
+
+/* @@ 난이도 별 설명화면 추가*/
+/* 난이도별 설명 화면 */
+div#level_info {
+  width: 1000px;
+  height: 700px;
+  overflow: hidden;
+  background-image: url("img/background/background.png");
+  display: none;
+}
+
+#level_info img {
+  display: none;
+}
+/* @@ 난이도 별 설명화면 추가*/
+
+/* 게임 플레이 화면 */
+div#game_page {
+	width: 1000px;
+	height: 700px;
+	background-image: url("img/background/game.png");
+	display: none;
+	overflow: hidden;
+}
+/* 오른쪽 손님 영역 */
+div#game_right {
+	display: block;
+	overflow: hidden;
+	float: right;
+	width: 465px;
+	height: 700px;
+}
+/* 손님 요구 사항 */
+#customer_request {
+	width: 465px;
+	height: 355px;
+  position: relative;
+  /* 필요 시 flex나 absolute 배치로 전환 가능 */
+}
+/* 손님 이미지 */
+img#customer_image {
+	position: absolute;
+	width: 200px;
+	top: 99px;
+	left: 10px;
+}
+
+/*!@#$ 추가 손님 얼굴 이미지*/
+img#customer_face {
+  position: absolute;
+  width: 200px;
+  top: 99px;
+  left: 10px;
+}
+/* !@#$ 까지 */
+
+/* 말풍선 이미지 */
+img#bubble {
+	position: absolute;
+	width: 250px;
+	height: 250px;
+	bottom: 100px;
+	left: 180px;
+}
+/* 말풍선 텍스트 위치 잡는 div*/
+div#bubble_text{
+  position: absolute;
+  width: 200px;
+  height: 170px;
+  top: 10%;
+  right: 57px;
+  text-align: center;
+}
+/* 텍스트 중앙 배치 */
+div#bubble_text p {
+  position: absolute;
+  width: 200px;
+  height: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Nanum Pen Script", cursive;
+  font-size: 30px;
+  line-height: 1.4;
+  white-space: pre-line;
+}
+/* 햄버거 조립 영역 */
+div#hamburger {
+	width: 465px;
+	height: 200px;
+	position: relative;
+	left: 0;
+}
+/* 햄버거 토핑 */
+.topping {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    /* bottom: 0; */
+}
+
+
+/* 게임 정보 영역 (스테이지, 시간, 점수 등) */
+/*!@#$ (수정)*/
+div#game_info {
+	overflow: hidden;
+	width: 495px;
+	height: 50px;
+	margin-top: 30px;
+	margin-left: 30px;
+	float: left;
+}
+/* 스테이지 표시 */
+div#stagediv {
+	width: 150px;
+  height: 50px;
+	display: block;
+	float: left;
+  margin-left: 15px;
+}
+div#stagediv img {
+  margin: 15px 5px;
+}
+
+/* 시간 표시 */
+div#timediv {
+	width: 100px;
+  height: 50px;
+  margin-left: 30px;
+	display: block;
+	float: left;
+}
+
+div#timediv img {
+  margin: 15px 0;
+}
+/* 점수 표시 */
+div#scorediv {
+	width: 144px;
+  height: 46px;
+  margin: 2px;
+	display: block;
+	float: right;
+  background-image: url("img/button/score.png");
+  position: relative;
+}
+#scoreSpan {
+  font-family: "Nanum pen Script", cursive;
+  font-size: 30px;
+  color: white;
+  position: absolute;
+  top: 6px;
+  right: 17px;
+}
+
+/*!@#$ 까지*/
+
+
+/* 일시정지 버튼 */
+img#img_pause {
+	float: right;
+}
+/* 게임 캔버스 */
+#game_canvas {
+	margin-left: 30px;
+}
+
+/* 옵션 창(설정 창) */
+/*!@#$ css 수정됨*/
+div#option_menu {
+	display: none;
+  width: 1000px;
+  height: 700px;
+  background-image: url("img/background/detail.png");
+  position: relative;
+  overflow: hidden;
+}
+
+div#option_volume {
+  position: absolute;
+  top: 150px;
+  left: 150px;
+}
+
+/* @@ 볼륨슬라이더 위치 조정*/
+#volumeSlider {
+  margin-left: 10px;
+}
+/* @@ 볼륨슬라이더 위치 조정*/
+
+div#option_music_style {
+  position: absolute;
+  top: 290px;
+  left: 120px;
+}
+
+img.music_option_button {
+  margin: 0 20px;
+}
+
+/* @@ 클로즈 버튼 위치 조정*/
+div#option_close {
+  position: absolute;
+  bottom: 120px;
+  left: 260px;
+}
+/* @@ 클로즈 버튼 위치 조정*/
+
+/*!@#$ 미사용에 따른 주석처리*/
+/*div.setting {
+	position: absolute;
+	width: 500px;
+	height: 500px;
+	top: 100px;
+	left: 200px;
+	background-color: yellow;
+	z-index: 1;
+}*/
+
+
+/* 일시정지 메뉴 */
+/*!@#$ 메뉴 버튼 재설계*/
+div#pause_menu {
+  position: absolute;
+  top: 100px;
+  left: 200px;
+	display: none;
+  width: 500px;
+  height: 500px;
+  background-image: url("img/background/pause.png");
+}
+
+img#resume_button, img#restart_button, img#main_button, img#hint_button {
+  margin: 20px 114px;
+}
+
+div#pause_hint {
+  position: absolute;
+  top: 100px;
+  left: 200px;
+  display: none;
+  width: 500px;
+  height: 500px;
+  background-image: url("img/background/pause_hint.png");
+}
+
+img#pause_hint_close {
+  margin: 20px;
+}
+
+/*!@#$ 까지*/
+
+/*!@#$ help css 추가*/
+div#help_menu {
+  width: 1000px;
+  height: 700px;
+  display: none;
+  position: relative;
+  overflow: hidden;
+  background-image: url("img/background/help1.png");
+}
+
+img#help_image {
+  width: 1000px;
+  height: 700px;
+  position: absolute;
+  top: 0;
+  left: 0;
+
+}
+
+/* @@ next 버튼 위치 조정*/
+img#help_next_button {
+  position: absolute;
+  bottom: 90px;
+  left: 270px;
+}
+/* @@ next 버튼 위치 조정*/
+
+/* @@ 클로즈버튼 변경*/
+img#help_close_button {
+  position: absolute;
+  left: 500px;
+  top: 60px;
+}
+/* @@ 클로즈버튼 변경*/
+
+/*!@#$ 까지*/
+
+/* 랭킹 등 팝업 공통 */
+.popup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff3e0;
+  border: 2px solid #ff7043;
+  padding: 20px;
+  z-index: 1001;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  border-radius: 8px;
+}
+
+/*정상훈 추가부분*/
+#prompt-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 9998;
+}
+
+#custom-prompt {
+  display: none;
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fffdf5;
+  border: 3px solid #333;
+  padding: 25px;
+  border-radius: 10px;
+  z-index: 9999;
+  text-align: center;
+  width: 300px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+
+#custom-prompt input {
+  padding: 8px;
+  width: 90%;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+#custom-prompt button {
+  margin-top: 15px;
+  padding: 8px 16px;
+  font-weight: bold;
+  background-color: #ffda66;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#custom-prompt button:hover {
+  background-color: #ffc107;
+}
+
+.prompt-img {
+  width: 70px;
+  margin-bottom: 10px;
+}
+
+.prompt-text {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+/*정상훈 끝*/
+
+
+/*!@#$ 랭킹 css 추가*/
+div#ranking {
+  display: none;
+  width: 1000px;
+  height: 700px;
+  background-image: url("img/background/ranking.png");
+  position: relative;
+  overflow: hidden;
+}
+
+/* @@ 배치조정*/
+img#removeRankButton {
+  position: absolute;
+  left: 180px;
+  bottom: 80px;
+}
+
+img#closeRankingButton {
+  position: absolute;
+  left: 500px;
+  top: 60px;
+}
+/* @@ 배치조정*/
+
+ul#rank-list {
+  position: absolute;
+  left: 115px;
+  top: 150px;
+}
+
+ul#rank-list li {
+  font-family: "Nanum pen Script", cursive;
+  font-size: 40px;  /* @@ 글자사이즈조정*/
+  margin-top: 10px;
+}
+/*!@#$ 까지*/
+
+/***** 엔딩 화면 *****/
+
+/* 엔딩 전체 화면 */
+#ending_screen {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: black;
+  display: none;
+  z-index: 9999;
+}
+/* 엔딩 시나리오 전체 영역 */
+#ending_dialogue_block {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+/* 엔딩 배경 이미지 */
+#ending_image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* 엔딩 텍스트 오버레이 */
+#ending_overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.3);
+  padding-bottom: 60px;
+  color: white;
+  text-align: center;
+  pointer-events: none;
+}
+/* 엔딩 다음 버튼 */
+#ending_next_button {
+  padding: 12px 24px;
+  font-size: 1em;
+  /*background-color: rgba(255, 255, 255, 0.9);*/
+  background: none;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  pointer-events: auto;
+  cursor: pointer;
+}
+/* 엔딩 대사 */
+#ending_text {
+  font-size: 1.6em;
+  margin-bottom: 20px;
+  max-width: 80%;
+  line-height: 1.6;
+  pointer-events: auto;
+}
+
+
+
+
+/*임시 주석처리*/
+/*.hamburger-topping {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}*/
+
+
+/* 기타 정보 영역 */
+/*div#info {
+	width: 400px;
+	height: 300px;
+}*/
+
+
+/* game_right 배경화면 삽입 */
+/*#game_right {
+  background-image: url("background/game_right.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}*/

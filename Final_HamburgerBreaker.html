@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<head>
+	<title>Hamburger Breaker</title>
+	<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="Final_HamburgerBreaker.css">
+	<script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script type="text/javascript" src="Final_HamburgerBreaker.js"></script>
+</head>
+<body>
+	<!-- 인트로 화면 -->
+	<div id="intro_screen">
+		<div id="intro_logo_block">
+			<!-- @@ 로고변경 -->
+			<img src="img/button/logo.png" alt="logo">
+			<!-- @@ 로고변경 -->
+			<img id="intro_start_button" src="img/button/button_start.png" class="button_active">
+		</div>
+		<div id="intro_dialogue_block" style="display:none;">
+			<button id="skip_intro_button" class="button_active" style="position: absolute; top: 20px; right: 20px; z-index: 9999;">
+  				SKIP
+			</button>
+
+			<img id="intro_image" alt="인트로 이미지">
+			<div id="intro_overlay">
+				<p id="intro_text"></p>
+				<button id="intro_next_button" class="button_active">
+					<!-- @@ next 버튼 변경 -->
+					<img src="img/button/button_next.png">
+					<!-- @@ next 버튼 변경 -->
+				</button>
+			</div>
+		</div>
+	</div>
+	<!-- 게임 화면 -->
+	<div class="container">
+		<div class="main_page">
+			<!-- @@ 로고변경 -->
+			<div class="game_title"><img id="game_logo_image" src="img/button/logo2.png"></div>
+			<!-- @@ 로고변경 -->
+			<div id="selector">
+				<img id="start_button" src="img/button/button_start.png" class="button_active">
+				<img id="option_button" src="img/button/button_menu.png" class="button_active">
+
+				<!-- !@#$ 랭킹 버튼 추가됨 -->
+				<img id="ranking_button" src="img/button/button_ranking.png" class="button_active">
+				<!-- !@#$ 까지 -->
+
+				<img id="help_button" src="img/button/button_help.png" class="button_active">
+			</div>	
+		</div>
+		<div id="level_select">
+			<!-- @@ 레벨 화면 로고 삭제, id="level"  ->  class="level"로 수정 -->
+			<div id="level_selector">
+				<div class="level">
+					<img id="level_easy" src="img/button/button_easy.png" class="button_active">
+				</div>
+				<div class="level">
+					<img id="level_normal" src="img/button/button_normal.png" class="button_active">
+				</div>
+				<div class="level">
+					<img id="level_hard" src="img/button/button_hard.png" class="button_active">
+				</div>
+				<div class="level">
+					<img id="back" src="img/button/back.png" height="40" class="button_active">
+				</div>
+			</div>
+			<!-- @@ 레벨 화면 로고 삭제, id="level"  ->  class="level"로 수정 -->
+		</div>
+		<!-- ~~~~~ 난이도 별 설명화면 추가 -->
+		<div id="level_info">
+			<img id="level_info_easy" src="img/background/easy.png">
+			<img id="level_info_normal" src="img/background/normal.png">
+			<img id="level_info_hard" src="img/background/hard.png">
+		</div>
+		<!-- ~~~~~ 난이도 별 설명화면 추가 -->
+		<div id="game_page" class="game">
+
+			<div id="game_right">
+				<!-- 손님 이미지 + 말풍선 영역 -->
+				<div id="customer_request">
+					<img id="customer_image" alt="customer">
+					
+					<!-- !@$# ↓ 아래 추가함 -->
+					<img id="customer_face">
+
+					<img id="bubble" src="img/person/speech.png">
+					<div id="bubble_text">
+						<p>요구사항 텍스트</p>
+					</div>
+				</div>
+
+				<div id="hamburger"></div>
+				<div id="hamburgername"></div>
+			</div>
+
+			<!-- !@#$ 정보란 재설계 -->
+			<div id="game_info">
+
+				<img id="img_pause" src="img/button/pause.png" width="50px" height="50px" class="button_active">
+
+				<div id="stagediv">
+	               <img src="img/button/burger.png" height="20px">
+	               <img id="currentBurgerNumImg_ten" src="" height="20px">
+	               <img id="currentBurgerNumImg_one" src="" height="20px">
+	            </div>
+				<div id="timediv">
+					<img id="time_hunnit" src="" height="20px">
+					<img id="time_ten" src="" height="20px">
+					<img id="time_one" src="" height="20px">
+				</div>
+				<div id="scorediv">
+					<span id="scoreSpan"></span>
+				</div>
+			</div>
+			<!-- !@#$ 까지 -->
+
+
+			<canvas id="game_canvas" width="495px" height="585px"></canvas>
+		</div>
+
+		<!-- !@#$ 옵션 html 수정 -->
+		<div id="option_menu">
+
+			<div id="option_volume">
+				<img src="img/button/volume.png">
+				<input type="range" id="volumeSlider" min="0" max="100" value="50">
+				<!-- <span id="volumeValue">50</span> -->
+			</div>	
+			<div id="option_music_style">
+				<img src="img/button/music1.png" id="music_select_0" class="music_option_button button_active">
+				<img src="img/button/music2.png" id="music_select_1" class="music_option_button button_active">
+				<img src="img/button/music3.png" id="music_select_2" class="music_option_button button_active">
+			</div>
+			<div id="option_close">		
+				<img id="close_option" src="img/button/close.png" class="button_active">
+			</div>
+		</div>
+		<!-- !@$# 까지 -->
+
+		<!-- !@#$ 일시정지 메뉴 변경 -->
+		<div id="pause_menu">
+			<img id="resume_button" src="img/button/pause_resume.png" class="button_active">
+			<img id="restart_button" src="img/button/pause_restart.png" class="button_active">
+			<img id="hint_button" src="img/button/pause_hint.png" class="button_active">
+			<img id="main_button" src="img/button/pause_exit.png" class="button_active">
+			<!-- <img src="img/button/music1.png" id="pause_music_select_0" class="button_active">
+			<img src="img/button/music2.png" id="pause_music_select_1" class="button_active">
+			<img src="img/button/music3.png" id="pause_music_select_2" class="button_active"> -->
+		</div>
+
+		<div id="pause_hint">
+			<img id="pause_hint_close" src="img/button/pause_hint_close.png" class="button_active">
+		</div>
+		<!-- !@#$ 까지 -->
+
+		<!-- !@#$ 랭킹 수정 -->
+		<div id="ranking">
+			<img id="removeRankButton" src="img/button/ranking_reset.png" class="button_active">
+			<img id="closeRankingButton" src="img/button/pause_hint_close.png" class="button_active">
+			<ul id="rank-list"></ul>
+		</div>
+		<!-- !@#$ 까지 -->
+
+		<!-- !@#$ help 기능 추가 -->
+		<div id="help_menu">
+			<img id="help_next_button" src="img/button/next.png">
+			<!-- ~~~~~ 클로즈버튼 변경 -->
+			<img id="help_close_button" src="img/button/pause_hint_close.png">
+			<!-- ~~~~~ 클로즈버튼 변경 -->
+		</div>
+		<!-- !@#$ 까지 -->
+
+
+		<!-- 정상훈 추가부분 -->
+		<div id="gameover-popup" class="popup" style="display:none;">
+			<img id="gameover-img" src="img/button/game_over.png" alt="Game Over" style="width:150px;"><br>
+			<h3 id="gameover-text"></h3>
+			<div style="text-align:center">
+				<img src="img/button/check.png" alt="확인"id="gameover-ok-button" class="button_active"style="width:100px;">
+			</div>
+		</div>
+		<!-- 커스텀 닉네임 입력창 -->
+		<div id="prompt-overlay"></div>
+
+		<div id="custom-prompt">
+			<img src="img/button/button_ranking.png" alt="닉네임" class="prompt-img" style="width:150px;">
+			<div class="prompt-text">닉네임을 입력해주세요!</div>
+			<input type="text" id="prompt-input" placeholder="닉네임 입력" />
+			<div style="text-align:center">
+			<img src="img/button/check.png" alt="확인"id="prompt-confirm" class="button_active"style="width:100px;">
+			</div>
+		</div>
+		<!--  커스텀 메시지 다이얼로그 -->
+		<div id="message-overlay" class="overlay" style="display: none;"></div>
+		<div id="message-popup" class="popup" style="display: none;">
+			<p id="message-text"></p>
+			<div style="text-align:center">
+			<img src="img/button/check.png" alt="확인"id="message-ok-button" class="button_active" style="width:100px;">
+			</div>
+		</div>
+		<!-- 정상훈 추가부분 끝 -->
+
+	</div>
+	<!-- 엔딩 화면 -->
+	<div id="ending_screen">
+		<div id="ending_dialogue_block" style="display:none;">
+			<img id="ending_image" alt="엔딩 이미지">
+			<div id="ending_overlay">
+				<p id="ending_text"></p>
+				<button id="ending_next_button" class="button_active">
+					<!-- @@ next 버튼 변경 -->
+					<img src="img/button/button_next.png">
+					<!-- @@ next 버튼 변경 -->
+				</button>
+			</div>
+		</div>
+	</div>
+</body>
